@@ -1376,7 +1376,7 @@ body.fold-lab .cmd button,body.fold-lab .cmd .ok{display:none}
     </div>
     <p style="margin-top:14px;font-weight:700">要加入的規則</p>
     <ul class="check" id="soul-rules"></ul>
-    <label class="f" for="soul-extra">自己加一條（可留空）<input type="text" id="soul-extra" placeholder="例如：工作紙用 A4 直向排版" autocomplete="off"></label>
+    <label class="f" for="soul-extra">自己加一條（可留空）<input type="text" id="soul-extra" placeholder="例如：家長評語不超過 80 字" autocomplete="off"></label>
    </div>
    <div class="card">
     <label class="f" for="soul-out">生成的 SOUL.md（可以直接改）</label>
@@ -1690,7 +1690,9 @@ const rules=[
  ['fact','不確定的事實要標明「待核實」，不要自行編造出處或數字。',1],
  ['priv','不處理含學生真實姓名、學號、證件號碼的資料；如收到，先提醒我。',1],
  ['ask','任何要發出、刪除或覆蓋檔案的動作，先問我。',1],
- ['list','交件時列出：做了甚麼、用了哪些檔案、哪裏需要我檢查。',1]
+ ['list','交件時列出：做了甚麼、用了哪些檔案、哪裏需要我檢查。',1],
+ ['level','班上學生程度差異大，出題要有足夠基礎題，題目文字要簡短。',0],
+ ['fmt','工作紙用 Word、A4 直向；標題、班別姓名欄和題號要清楚。',0]
 ];
 $('#soul-rules').innerHTML=rules.map(r=>`<li><label><input type="checkbox" id="r-${r[0]}" ${r[2]?'checked':''}><span>${r[1]}</span></label></li>`).join('');
 const out=$('#soul-out');
