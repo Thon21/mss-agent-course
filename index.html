@@ -519,11 +519,18 @@ header.top.off :is(.meta,h1,.lead,.take,.art,.tl a),.off :is(.chat p,.sc .why,.p
 .ctxsim .cs-dots i.on{background:#f6c343}
 @media (max-width:560px){.ctxsim .cs-ln{grid-template-columns:1fr auto}.ctxsim .cs-ln .tg{grid-column:1/-1;justify-self:start}}
 @media (prefers-reduced-motion:reduce){.ctxsim .cs-ln,.ctxsim .cs-fill{transition:none}.ctxsim .cs-scan.go{animation:none}}
-.shots{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:12px;margin:14px 0;align-items:start}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0;align-items:start}
 .shots figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-s);padding:8px}
 .shots img{display:block;width:100%;height:auto;border-radius:6px}
+.shots img,.art img{cursor:zoom-in}
+.shots figure{position:relative}
+.shots figure::after{content:"按圖放大";position:absolute;top:14px;right:14px;font-size:12px;background:rgba(0,0,0,.65);color:#fff;padding:2px 8px;border-radius:10px;pointer-events:none}
+#lb{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+#lb[hidden]{display:none}
+#lb img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px;background:#111}
+#lb button{position:absolute;top:12px;right:12px;font-size:16px;padding:6px 14px;border-radius:20px;border:0;background:#fff;color:#000;cursor:pointer}
 .shots figcaption{font-size:15px;margin-top:6px}
-.shots figure.wide{grid-column:1/-1;max-width:820px}
+.shots figure.wide{grid-column:1/-1;max-width:960px}
 @media (max-width:900px){.shots{grid-template-columns:1fr}}
 /* ===== 16 Dec：手機版及課室／電腦室兩階段 ===== */
 .stack1{display:grid;gap:18px;margin:18px 0}
@@ -1849,6 +1856,20 @@ $('#soul-qr').onclick=()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='出卷.zip';document.body.appendChild(a);a.click();a.remove();
   document.getElementById('skill-zip-ok').textContent='已下載';
  };
+})();
+
+/* 按圖放大 */
+(function(){
+ const lb=document.createElement('div');lb.id='lb';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-label','放大的圖片');
+ lb.innerHTML='<img alt=""><button type="button">關閉</button>';document.body.appendChild(lb);
+ const im=lb.querySelector('img');
+ const close=()=>{lb.hidden=true;im.removeAttribute('src')};
+ document.addEventListener('click',e=>{
+  const t=e.target.closest('.shots img');
+  if(t){im.src=t.currentSrc||t.src;im.alt=t.alt;lb.hidden=false;lb.querySelector('button').focus();return}
+  if(!lb.hidden&&e.target.closest('#lb'))close();
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close()});
 })();
 
 /* 任務5 分頁 */
