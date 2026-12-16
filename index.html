@@ -608,7 +608,7 @@ body.fold-lab .cmd button,body.fold-lab .cmd .ok{display:none}
  <div class="wrap hero">
   <div>
    <h1><span class="h1a">WorkBuddy</span> 教師工作坊</h1>
-   <div class="take"><span>今天帶走：自己的 SOUL.md</span><span>一個 Skill 指令</span><span>一張核實清單</span></div>
+   <div class="take"><span>今天帶走：自己的 SOUL.md</span><span>一個 Skill 指令</span></div>
    <button type="button" class="backall" id="backall">看當日完整網頁</button>
   </div>
   <figure class="art">
@@ -1197,13 +1197,13 @@ body.fold-lab .cmd button,body.fold-lab .cmd .ok{display:none}
 <section id="s5" data-phase="room">
  <div class="wrap">
   <div class="head"><span class="time">04<small>目的 4</small></span><h2>它是實習生：私隱與核實</h2></div>
-  <p class="goal">這一節你會做到：判斷甚麼資料可以放進去。交件前的檢查在第 08 節動手做。</p>
+  <p class="goal">這一節你會做到：判斷甚麼資料可以放進去。</p>
   <p class="big"><strong>把它當成一個能幹但會出錯的實習生。</strong>你是主管：它做事，你負責。</p>
   <div class="intern">
    <div><b>不給它你平常用的帳號密碼</b>需要甚麼，另外開、只授權那一樣。</div>
    <div><b>給它一個安全的地方做</b>今天只授權練習資料夾，用假資料。</div>
    <div><b>教它守則</b>寫進 SOUL.md，例如「發出、刪除、覆蓋前先問我」。</div>
-   <div><b>檢查它做了甚麼</b>交件前問它做了甚麼，再自己核實（任務 6）。</div>
+   <div><b>檢查它做了甚麼</b>交件前問它做了甚麼，再自己核實。</div>
   </div>
   <h3>你的資料會去哪裏</h3>
   <svg class="dia" viewBox="0 0 700 190" role="img" aria-label="資料流向：本機檔案越過澳門與內地的分界，傳到 WorkBuddy 國內版雲端，再交給模型處理">
@@ -1593,42 +1593,12 @@ description: 老師要按教學重點或課文出練習、工作紙或小測時�
  </div>
 </section>
 
-<!-- 環節5b 交件前檢查 -->
-<section id="s5b" data-phase="lab">
- <div class="wrap">
-  <div class="head"><span class="time">08<small>目的 4</small></span><h2>交件前檢查</h2></div>
-  <p class="goal">這一節你會做到：像主管收件一樣，檢查任務 5 的成品。紅黃綠燈的意思見<a href="#s5">第 04 節</a>。</p>
-<div class="lab-block" id="t6">
-  <h3><span class="tag must">必做</span>動手任務 6｜交件前檢查</h3>
-  <p>像收到同事交來的文件一樣，檢查你在任務 5 的成品。</p>
-  <div class="grid">
-   <div class="card">
-    <ol class="steps">
-     <li>問 WorkBuddy：<div class="cmd"><p>列出你做了甚麼、用了哪些檔案、哪裏要我檢查。</p></div></li>
-     <li>用右邊的核實清單逐項勾選。</li>
-     <li>選一個結論，把要改的地方記下，課後再處理。</li>
-    </ol>
-    <div class="row" role="radiogroup" aria-label="結論">
-     <label class="check" style="display:flex"><input type="radio" name="verdict" id="v-ok" value="ok">&nbsp;可直接用</label>
-     <label class="check" style="display:flex"><input type="radio" name="verdict" id="v-fix" value="fix">&nbsp;要改</label>
-    </div>
-    <label class="f" for="fixnote">要改的地方</label>
-    <textarea id="fixnote" style="min-height:90px" placeholder="例如：第 7 題答案要再核對"></textarea>
-    <p class="while">只叫它列出，不要叫它重做，以免多用積分。</p>
-   </div>
-   <div class="card">
-    <h3>核實清單</h3>
-    <ul class="check" data-list="verify"></ul>
-   </div>
-  </div>
-</div>
- </div>
-</section>
+
 
 <!-- 環節6 -->
 <section id="s6" data-phase="lab">
  <div class="wrap">
-  <div class="head"><span class="time">09</span><h2>總結：先帶走，再清理</h2></div>
+  <div class="head"><span class="time">08</span><h2>總結：先帶走，再清理</h2></div>
   <p class="goal">學校電腦關機後會重置，電腦上的檔案和這頁的勾選都會清空，所以要在這裏帶走。</p>
   <div class="grid">
    <div class="card"><h3>1　我帶走了嗎</h3><ul class="check" data-list="take"></ul></div>
@@ -1661,26 +1631,7 @@ description: 老師要按教學重點或課文出練習、工作紙或小測時�
  </div>
 </section>
 
-<!-- 附錄 -->
-<section id="cr">
- <div class="wrap">
-  <div class="head"><h2>附錄：積分</h2><span class="sub">12/15 彩排實測</span></div>
-  <p class="goal">國內版免費每月 500 積分。每個任務實際用了多少，12/15 彩排後填入下表。</p>
-  <div class="tw"><table>
-   <thead><tr><th>任務</th><th>誰做</th><th>約用積分</th></tr></thead>
-   <tbody id="credits"></tbody>
-  </table></div>
-  <p class="ex">「设置 → 套餐与积分」顯示：體驗版每月有 500 套餐基礎積分，在月底刷新；另外的平台獎勵積分各有到期日。實測日期及所用模型：待填入。</p>
-  <h3>省積分</h3>
-  <ul>
-   <li>手動選倍率低的模型，不用自動模式及專家團隊。12/16 當日 Hy4 flash 限時免費（0.00x），練習時選它；優惠以選單當時顯示為準。</li>
-    <li>保持「设置 → 智能体 → 经济模式」開着。</li>
-   <li>任務說清楚範圍，例如寫明用哪個檔案、交回甚麼格式。</li>
-   <li>示範類工作看導師做，不用自己再做一次。</li>
-   <li>任務 6 只叫它列出，不叫它重做。</li>
-  </ul>
- </div>
-</section>
+
 
 </main>
 
@@ -1710,15 +1661,14 @@ const secs=[
  {id:'s0',t:'05',n:'登入及準備'},
  {id:'s3b',t:'06',n:'任務 2–4',must:1},
  {id:'s4',t:'07',n:'教學及行政實作',must:1},
- {id:'s5b',t:'08',n:'交件前檢查',must:1},
- {id:'s6',t:'09',n:'總結'}
+ {id:'s6',t:'08',n:'總結'}
 ];
 const phases=[
  {k:'room',h:'14:30–15:40\u3000課室・用手機',items:[{id:'s1',t:'01',n:'開場及市面智能體'},{id:'s2',t:'02',n:'智能體怎樣做事'},{id:'s3',t:'03',n:'馬具'},{id:'s5',t:'04',n:'私隱與核實'}]},
- {k:'lab',h:'15:40 起\u3000電腦室・用電腦',items:[{id:'s0',t:'05',n:'登入及準備'},{id:'s3b',t:'06',n:'任務 2–4',must:1},{id:'s4',t:'07',n:'教學及行政實作',must:1},{id:'s5b',t:'08',n:'任務 6 交件前檢查',must:1},{id:'s6',t:'09',n:'總結'}]}
+ {k:'lab',h:'15:40 起\u3000電腦室・用電腦',items:[{id:'s0',t:'05',n:'登入及準備'},{id:'s3b',t:'06',n:'任務 2–4',must:1},{id:'s4',t:'07',n:'教學及行政實作',must:1},{id:'s6',t:'08',n:'總結'}]}
 ];
 $('#tl').innerHTML=phases.map(g=>`<div class="tlg ${g.k}"><p class="tlh">${g.h}</p><div class="tlr">${g.items.map(s=>`<a href="#${s.id}" class="${s.must?'must':''}"><b>${s.t}</b>${s.n}</a>`).join('')}</div></div>`).join('');
-$('#toc').innerHTML=[{id:'prep',n:'課前準備'}].concat(secs,[{id:'bind',n:'課後綁定'},{id:'cr',n:'積分'}]).map(s=>`<a href="#${s.id}">${s.n}</a>`).join('');
+$('#toc').innerHTML=[{id:'prep',n:'課前準備'}].concat(secs,[{id:'bind',n:'課後綁定'}]).map(s=>`<a href="#${s.id}">${s.n}</a>`).join('');
 
 /* 課前準備獨立頁 */
 const route=()=>{document.body.classList.toggle('prep-only',location.hash==='#prep')};
@@ -1728,8 +1678,7 @@ $('#backall').addEventListener('click',e=>{e.preventDefault();history.replaceSta
 /* 清單 */
 const lists={
  s0:['用微信掃碼登入 WorkBuddy（人人要做；這是登入，不是綁定微信助理）','把模型改為輕量模型','查看剩餘積分','打開桌面的「WorkBuddy練習」資料夾','分屏：網頁放一邊，WorkBuddy 放另一邊'],
- verify:['數字有沒有算錯？','事實和出處能否找到？','有沒有漏掉原文要點？','語言和用語合適嗎？','有沒有覆蓋到原本的檔案？','要發出的東西，我讀過全文了嗎？'],
- take:['SOUL.md 文字（已傳到微信或掃了 QR code）','Skill 指令','核實清單（拍下或拿走印刷卡）'],
+ take:['SOUL.md 文字（已傳到微信或掃了 QR code）','Skill 指令'],
  clean:['登出 WorkBuddy','取消今天授權的連接器','對話中如有真實資料，刪除該對話','不想它整理今天的練習：「设置 → 记忆与进化」關閉「云端记忆」，並在「管理云端记忆」和「个性化 → 长期记忆」刪除今天記下的']
 };
 document.querySelectorAll('[data-list]').forEach(ul=>{
@@ -1917,11 +1866,6 @@ $('#tabs').addEventListener('keydown',e=>{
 if(store.tab)tabsel(store.tab);
 $('#panes').addEventListener('change',e=>{if(e.target.matches('[data-list-item]')){store[e.target.id]=e.target.checked;save()}});
 
-/* 結論 */
-const fx=$('#fixnote');fx.value=store.fix||'';
-fx.addEventListener('input',()=>{store.fix=fx.value;save()});
-document.querySelectorAll('input[name=verdict]').forEach(r=>{if(store.verdict===r.value)r.checked=true;r.addEventListener('change',()=>{store.verdict=r.value;save()})});
-
 /* 卡住了總表 */
 const stuck=[
  ['登入','手機微信更新到 8.0.70 或以上，關掉 QR code 再開一次。'],
@@ -1933,9 +1877,7 @@ const stuck=[
 ];
 $('#stuck-all').innerHTML=stuck.map(s=>`<tr><td><strong>${s[0]}</strong></td><td>${s[1]}</td></tr>`).join('');
 
-/* 積分表 */
-const cr=[['開場示範','導師'],['任務 2 建立專案','同事'],['任務 3 SOUL.md','同事'],['任務 4 出卷 Skill','同事'],['任務 5 A 教學','同事'],['任務 5 B 行政','同事'],['任務 5 C 活動','同事'],['任務 5 D 數據','同事'],['任務 6 交件前檢查','同事'],['微信遠程示範','導師']];
-$('#credits').innerHTML=cr.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td class="ex">12/15 填入</td></tr>`).join('');
+
 
 /* 詞彙 */
 const gl=[
