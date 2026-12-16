@@ -1584,10 +1584,63 @@ description: 老師要按教學重點或課文出練習、工作紙或小測時�
 
 
 
+<!-- 大項目 -->
+<section id="s7" data-phase="lab">
+ <div class="wrap">
+  <div class="head"><span class="time">08<small>大項目</small></span><h2>大項目：做一個收集學生答案的網頁</h2></div>
+  <p class="goal">這一節你會做到：叫 WorkBuddy 寫一個課堂問卷網頁，學生用手機填，答案存到 Firebase；再把網頁部署上網，拿到一條可以給學生的連結。</p>
+  <div class="note red">今天只用假資料，問卷只問學號（或代號），不問姓名。正式給學生用之前，先問學校可否把學生答案存在 Google 的伺服器。</div>
+  <div class="lab-block" id="t7">
+   <h3><span class="tag must">大項目</span>課堂問卷網頁</h3>
+   <p>分三步：先在 Firebase 網站開好地方放答案，再叫 WorkBuddy 寫網頁，最後部署上網。第一步要你自己登入 Google，WorkBuddy 不會替你做。</p>
+
+   <h3>第一步｜在 Firebase 開一個專案（你自己做）</h3>
+   <ol class="steps">
+    <li>用瀏覽器打開 <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase 主控台</a>，用你自己的 Google 帳號登入。</li>
+    <li>按「建立專案」，名稱填例如「quiz-你的名字」。Google Analytics 可以不開。按條款同意前，先看清楚內容。</li>
+    <li>左邊選單打開「Firestore Database」→「建立資料庫」。位置選 asia-east2（香港）；模式選「正式版模式」（production），即是先全部鎖上，下一步由 WorkBuddy 寫規則只開放「交答案」。</li>
+    <li>按左上角齒輪 →「專案設定」，在「你的應用程式」按網頁圖示 <code>&lt;/&gt;</code>，隨便取個名，註冊後複製畫面上整段 <code>firebaseConfig</code>。</li>
+   </ol>
+   <p class="ex">firebaseConfig 裏的 apiKey 本來就會放在網頁裏，不是密碼；真正保護資料的是下一步的規則。免費的 Spark 方案已夠用，不用填信用卡。</p>
+
+   <h3>第二步｜叫 WorkBuddy 寫網頁</h3>
+   <p>在任務 2 的專案開一個新任務，貼上下面整段，再把你的 firebaseConfig 貼在最後。</p>
+   <div class="cmd"><p>在練習資料夾建立一個新資料夾「課堂問卷」，在裏面做一個單一檔案 index.html 的課堂問卷網頁，手機上要好用。
+問卷內容：學號（只填數字，不問姓名）、三條關於「水的三態」的選擇題、一條簡答題。
+學生按「提交」後，用 Firebase 官方網頁 SDK 把答案存到 Firestore 的 responses 集合，附上提交時間，然後顯示「已收到」。
+另外寫一個 firestore.rules：任何人只可以在 responses 新增一份答案，不可以讀取、修改或刪除；新增時要檢查欄位齊全和類型正確。
+寫好後只在瀏覽器打開讓我預覽，先不要部署。
+我的 firebaseConfig 如下：</p></div>
+   <ol class="steps">
+    <li>預覽：自己填一次，按提交。如果出現「已收到」，回到 Firebase 主控台的 Firestore Database，應該看到 responses 多了一筆資料。</li>
+    <li>想改題目或外觀，直接跟它說，例如「題目改成中二數學的分數加減」。</li>
+   </ol>
+   <p class="ex">如果按提交後顯示權限錯誤，是因為規則還未部署，第三步做完就會好。</p>
+
+   <h3>第三步｜部署上網</h3>
+   <div class="cmd"><p>用 Firebase CLI 把「課堂問卷」資料夾部署到 Firebase Hosting，並一起部署 firestore.rules。每一個要執行的指令，先列出來讓我確認才執行。需要登入時停下來，讓我自己登入。</p></div>
+   <ol class="steps">
+    <li>它會先檢查電腦有沒有 Firebase CLI。每次它要執行指令，看清楚再按允許。</li>
+    <li>執行 <code>firebase login</code> 時會打開瀏覽器，你自己登入同一個 Google 帳號。</li>
+    <li>部署完它會給你一條 <code>…web.app</code> 的連結。用手機打開，填一次，再到 Firestore 看看收到沒有。</li>
+    <li>做完叫它執行 <code>firebase logout</code>，再登出瀏覽器的 Google 帳號。</li>
+   </ol>
+   <p class="ex">這個項目步驟多，比其他任務用更多積分。專案和網頁會留在你的 Google 帳號，學校電腦重置後也不會消失；不再用時可以在 Firebase 主控台刪除整個專案。</p>
+
+   <details class="stuck"><summary>卡住了？</summary><div>
+    <p><strong>它說電腦沒有 Node.js 或沒有權限安裝：</strong>學校電腦未必容許安裝。可以叫它改用 <a href="https://firebase.google.com/docs/cli" target="_blank" rel="noopener">Firebase 官方說明</a>裏的 Windows 獨立版 CLI；如果也不行，今天做到第二步的預覽就可以，回家再部署。</p>
+    <p><strong>提交後 Firestore 沒有資料：</strong>問它「請檢查網頁有沒有連上 Firebase，把瀏覽器的錯誤訊息讀出來」。</p>
+    <p><strong>它要求「允许完全访问」：</strong>不用開，逐個指令批准就可以。</p>
+    <p><strong>想看所有學生的答案：</strong>在 Firestore 主控台看；或叫它另寫一個只有你登入後才看得到的結果頁，這要再多寫規則，課後再試。</p>
+   </div></details>
+  </div>
+ </div>
+</section>
+
 <!-- 環節6 -->
 <section id="s6" data-phase="lab">
  <div class="wrap">
-  <div class="head"><span class="time">08</span><h2>總結：先帶走，再清理</h2></div>
+  <div class="head"><span class="time">09</span><h2>總結：先帶走，再清理</h2></div>
   <p class="goal">學校電腦關機後會重置，電腦上的檔案和這頁的勾選都會清空，所以要在這裏帶走。</p>
   <div class="grid">
    <div class="card"><h3>1　我帶走了嗎</h3><ul class="check" data-list="take"></ul></div>
@@ -1650,11 +1703,12 @@ const secs=[
  {id:'s0',t:'05',n:'登入及準備'},
  {id:'s3b',t:'06',n:'任務 2–4',must:1},
  {id:'s4',t:'07',n:'教學及行政實作',must:1},
- {id:'s6',t:'08',n:'總結'}
+ {id:'s7',t:'08',n:'大項目：問卷網頁',must:1},
+ {id:'s6',t:'09',n:'總結'}
 ];
 const phases=[
  {k:'room',h:'14:30–15:40\u3000課室・用手機',items:[{id:'s1',t:'01',n:'開場及市面智能體'},{id:'s2',t:'02',n:'智能體怎樣做事'},{id:'s3',t:'03',n:'馬具'},{id:'s5',t:'04',n:'私隱與核實'}]},
- {k:'lab',h:'15:40 起\u3000電腦室・用電腦',items:[{id:'s0',t:'05',n:'登入及準備'},{id:'s3b',t:'06',n:'任務 2–4',must:1},{id:'s4',t:'07',n:'教學及行政實作',must:1},{id:'s6',t:'08',n:'總結'}]}
+ {k:'lab',h:'15:40 起\u3000電腦室・用電腦',items:[{id:'s0',t:'05',n:'登入及準備'},{id:'s3b',t:'06',n:'任務 2–4',must:1},{id:'s4',t:'07',n:'教學及行政實作',must:1},{id:'s7',t:'08',n:'大項目 問卷網頁',must:1},{id:'s6',t:'09',n:'總結'}]}
 ];
 $('#tl').innerHTML=phases.map(g=>`<div class="tlg ${g.k}"><p class="tlh">${g.h}</p><div class="tlr">${g.items.map(s=>`<a href="#${s.id}" class="${s.must?'must':''}"><b>${s.t}</b>${s.n}</a>`).join('')}</div></div>`).join('');
 $('#toc').innerHTML=[{id:'prep',n:'課前準備'}].concat(secs,[{id:'bind',n:'課後綁定'}]).map(s=>`<a href="#${s.id}">${s.n}</a>`).join('');
