@@ -1589,6 +1589,16 @@ description: 老師要按教學重點或課文出練習、工作紙或小測時�
  <div class="wrap">
   <div class="head"><span class="time">08<small>大項目</small></span><h2>大項目：做一個收集學生答案的網頁</h2></div>
   <p class="goal">這一節你會做到：叫 WorkBuddy 寫一個課堂問卷網頁，學生用手機填，答案存到 Firebase；再把網頁部署上網，拿到一條可以給學生的連結。</p>
+  <h3>先認識：Firebase 是甚麼</h3>
+  <p>Firebase 是 Google 提供的一套網上服務，讓人不用自己架設伺服器，也可以做出會收資料的網頁和手機程式。它有很多功能，今天只用兩樣：</p>
+  <div class="grid">
+   <div class="card"><h3>Hosting：把網頁放上網</h3><p>把電腦上的網頁檔案放到 Google 的伺服器，給你一條 <code>…web.app</code> 連結。學生用手機打開連結就看到問卷。</p><p class="ex">好比把海報貼上公眾壁報板：有連結的人都看得到。</p></div>
+   <div class="card"><h3>Firestore：存答案的資料庫</h3><p>學生按「提交」，答案就存進這個雲端資料庫，你在 Firebase 主控台逐筆看到。</p><p class="ex">好比一個上了鎖、只開投入口的收集箱：「規則」決定誰可以投、誰可以看。今天的規則是學生只可以投，不可以看別人的答案。</p></div>
+  </div>
+  <div class="flow seq" role="img" aria-label="學生用手機打開 Hosting 的連結，填問卷，按提交，答案存進 Firestore，教師在主控台查看">
+   <div class="n">學生用手機打開連結<small>Hosting</small></div><div class="a">→</div><div class="n">填問卷、按提交</div><div class="a">→</div><div class="n hl">答案存進資料庫<small>Firestore</small></div><div class="a">→</div><div class="n">你在主控台查看</div>
+  </div>
+  <p class="ex">為甚麼不用 Google 表單？表單已經夠用時就用表單。自己做網頁的好處是版面、題型和互動可以隨意設計，例如即時對答案、拖拉排序或配圖題。代價是要自己管規則和資料。免費的 Spark 方案不需要信用卡；超出免費額度時服務會停到月底，不會收費。資料來源：<a href="https://firebase.google.com/docs/projects/billing/firebase-pricing-plans" target="_blank" rel="noopener">Firebase 官方：收費方案</a>。</p>
   <div class="note red">今天只用假資料，問卷只問學號（或代號），不問姓名。正式給學生用之前，先問學校可否把學生答案存在 Google 的伺服器。</div>
   <div class="lab-block" id="t7">
    <h3><span class="tag must">大項目</span>課堂問卷網頁</h3>
