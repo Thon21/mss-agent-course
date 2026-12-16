@@ -197,6 +197,7 @@ details.stuck>summary::before{background:var(--stop)}
 .check input:checked{animation:pop .3s}
 @keyframes pop{50%{transform:scale(1.25)}}
 /* 指令卡：可複製的提示 */
+.cmd.skill p{white-space:pre-wrap;font-size:14px;line-height:1.6;max-height:360px;overflow:auto;margin:0}
 .cmd{position:relative;background:var(--brand-bg);color:var(--on-brand);border-radius:var(--r-m);padding:38px 20px 16px;margin:14px 0;font-size:16.5px;line-height:1.75;box-shadow:0 18px 36px -24px rgba(31,38,80,.7);overflow:hidden}
 .cmd::before{content:"指令";content:"指令"/"";position:absolute;top:13px;left:20px;font:500 12px/1 var(--f-mono);letter-spacing:.22em;color:var(--acc);display:flex;align-items:center;gap:8px}
 .cmd::after{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--acc)}
@@ -1410,18 +1411,62 @@ body.fold-lab .cmd button,body.fold-lab .cmd .ok{display:none}
   </div>
 </div>
 <div class="lab-block" id="t4">
-  <h3><span class="tag more">動手任務 4</span>存成 Skill</h3>
+  <h3><span class="tag more">動手任務 4</span>存一個出卷 Skill</h3>
   <p class="ex">韁繩：流程。</p>
-  <p>Skill＝書架上的做法說明書，用到才拿下來（見<a href="#how">原理 4</a>）。存一次，下次一句話照做。</p>
-  <div class="flow seq" role="img" aria-label="Skill 流程：做好一次，存成 Skill，下次一句話就照做">
-   <div class="n">做好一次</div><div class="a">→</div><div class="n hl">存成 Skill</div><div class="a">→</div><div class="n">下次一句話照做</div>
+  <p>Skill＝書架上的做法說明書，用到才拿下來（見<a href="#how">原理 4</a>）。任務 3 的指令每次都生效；Skill 只在合用的工作才拿出來。下面是一位老師整合電腦科和商業科出卷經驗寫成的「出練習卷」Skill，你可以照用，之後再改成自己的做法。</p>
+  <div class="flow seq" role="img" aria-label="Skill 流程：存好做法，開新任務只講要甚麼，它自己拿出 Skill 照做">
+   <div class="n">存好做法</div><div class="a">→</div><div class="n hl">新任務只講要甚麼</div><div class="a">→</div><div class="n">它自己拿出 Skill 照做</div>
   </div>
-  <div class="cmd"><p>把任務 3 的結果存成一個 Skill，命名為「我的工作原則」。</p></div>
-  <p class="ex">技能庫由導師示範，你不用跟做。從外面加入的 Skill，用之前要先看內容。</p>
+  <p><strong>1.</strong> 開一個新任務，複製下面整段（連第一句），貼上並送出。</p>
+  <div class="cmd skill"><p>請把以下內容存成一個 Skill，名稱為「出練習卷」。
+
+---
+name: 出練習卷
+description: 老師要按教學重點或課文出練習、工作紙或小測時使用。
+---
+
+## 一、先問清楚
+缺少以下資料時先問老師，不要自行假設：
+- 科目、級別、課題，以及實際教過的內容（請老師提供教材或投影片）
+- 用途：堂上練習、工作紙、小測或測驗；紙本還是網上作答
+- 題數、題型、配分、作答時間、卷數（例如 A／B 卷）
+- 難度及學生程度（例如有學生打字或閱讀較慢）
+
+## 二、出卷步驟
+1. 核對教材，只出實際教過的內容，不憑進度表假設。
+2. 參考學生之前答錯較多的題目；設計新情境，避開堂上用過的例子。
+3. 先列出範圍、題型、配分及作答時間給老師確認，確認後才出卷。
+4. 出題，另出教師版：答案、評分準則、題目分析（課題、認知層次）、預估作答時間。
+5. 如要 A／B 卷，兩卷難度一致，題序、選項次序和文字都不同，不可只改數字。
+6. 按第四節自我檢查後交件；修訂時另存新檔，版本號加一。
+
+## 三、題型及格式
+- 混合記憶、理解、應用、分析；不要全是選擇題，可加修訂文章、計算並寫理由、填空式短答（附範本）。
+- 選擇題：錯誤選項用學生常見誤解；四個選項長度相近；正確答案不是唯一最長或最具體的選項；答案位置平均，不連續三題同一答案。
+- 填充題：詞語庫的干擾詞似是而非，每詞最多用一次。
+- 部分用一、二、三，部分內題號用 1、2、3；部分標題寫配分，例如「一、單選題（@3，共 30 分）」。
+- 選擇題題號前放「（　　）」；短選項排成一行或兩個一行；手寫題留足夠空間；填寫線用加底線的空格。
+- 學生版不印答案、公式或步驟名稱。
+
+## 四、交件前檢查
+- 每題答案正確、唯一；計算題數字可心算。
+- 難易及認知層次分佈符合方案；每部分至少一題不溫習就答不到。
+- 題目字數精簡，學生看得懂，用書面語，沒有縮寫。
+- 沒有超出已教範圍。
+- 已預估中等及較慢學生的作答時間。
+
+## 五、輸出格式
+- 紙本：Word，A4 直向，字體最少 12 號，黑白；學生版、教師版分開。
+- 網上：例如 Google 表單測驗，每題附評分回饋。</p></div>
+  <p><strong>2.</strong> 它說存好之後，再開一個新任務，只打這一句：</p>
+  <div class="cmd"><p>按練習資料夾的「教學重點」出 5 題練習。</p></div>
+  <p><strong>3.</strong> 看它有沒有先問你資料或先給方案。有的話，就是它拿了 Skill：這正是 Skill 的第一步。</p>
+  <p class="ex">你沒有提過「出練習卷」，它是看 Skill 的說明（description）判斷這件工作合用。從外面下載的 Skill，用之前要先看內容。</p>
 
   <details class="stuck"><summary>卡住了？</summary><div>
+   <p><strong>它只回覆了內容，沒有存成 Skill：</strong>再說一次「請用建立 Skill 的功能把上面的內容存起來」；仍然不行就舉手。</p>
+   <p><strong>它沒有先問就直接出題：</strong>問它「你有沒有用出練習卷這個 Skill？」，看它怎樣回答。</p>
    <p><strong>選資料夾時找不到「桌面」：</strong>在選擇視窗左邊的清單向上捲，「桌面」通常在最上面幾項。</p>
-   <p><strong>貼入指令後好像沒有效：</strong>重新打開「给 WorkBuddy 的指令」，確認你的內容已保存，再開一個新任務試；已開着的對話不會更新。</p>
    <p><strong>複製按鈕沒反應：</strong>在文字框內按 <kbd>Ctrl</kbd> ＋ <kbd>A</kbd>，再按 <kbd>Ctrl</kbd> ＋ <kbd>C</kbd>。</p>
   </div></details>
 </div>
@@ -1797,7 +1842,7 @@ const stuck=[
 $('#stuck-all').innerHTML=stuck.map(s=>`<tr><td><strong>${s[0]}</strong></td><td>${s[1]}</td></tr>`).join('');
 
 /* 積分表 */
-const cr=[['開場示範','導師'],['任務 2 建立專案','同事'],['任務 3 SOUL.md','同事'],['任務 4 存成 Skill','同事'],['任務 5 A 教學','同事'],['任務 5 B 行政','同事'],['任務 5 C 活動','同事'],['任務 5 D 數據','同事'],['任務 6 交件前檢查','同事'],['微信遠程示範','導師']];
+const cr=[['開場示範','導師'],['任務 2 建立專案','同事'],['任務 3 SOUL.md','同事'],['任務 4 出卷 Skill','同事'],['任務 5 A 教學','同事'],['任務 5 B 行政','同事'],['任務 5 C 活動','同事'],['任務 5 D 數據','同事'],['任務 6 交件前檢查','同事'],['微信遠程示範','導師']];
 $('#credits').innerHTML=cr.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td class="ex">12/15 填入</td></tr>`).join('');
 
 /* 詞彙 */
